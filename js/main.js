@@ -135,8 +135,13 @@ async function cargarConfig() {
     // aplicarFooter(config && config.empresa, config && config.contacto, config && config.redes);
 }
 
+// Código visible del producto (usa el "id" de products.json), ej: id 7 -> "007"
+function codigoProducto(producto) {
+    return String(producto.id).padStart(3, '0');
+}
+
 function armarLinkWhatsapp(producto) {
-    const mensaje = `¡Hola! Me interesa este producto:\n${producto.name} - ${producto.price}\n¿Sigue disponible?`;
+    const mensaje = `¡Hola! Me interesa este producto:\nCódigo: ${codigoProducto(producto)}\n${producto.name} - ${producto.price}\n¿Sigue disponible?`;
     const base = producto.whatsapp.split('?')[0];
     return `${base}?text=${encodeURIComponent(mensaje)}`;
 }
@@ -162,6 +167,7 @@ function crearTarjeta(producto) {
                 <div class="img-wrapper">
                     <img src="${producto.image}" class="card-img-top" alt="${producto.alt || producto.name}" loading="lazy" width="400" height="350" data-id="${producto.id}">
                     ${badgeHtml}
+                    <span class="codigo-producto">Cód. ${codigoProducto(producto)}</span>
                 </div>
                 <div class="card-body d-flex flex-column p-4">
                     <h5 class="card-title mb-2">${producto.name}</h5>
@@ -227,6 +233,7 @@ function abrirLightbox(producto) {
     document.getElementById('lightbox-imagen').src = producto.image;
     document.getElementById('lightbox-imagen').alt = producto.alt || producto.name;
     document.getElementById('lightbox-nombre').textContent = producto.name;
+    document.getElementById('lightbox-codigo').textContent = `Cód. ${codigoProducto(producto)}`;
     document.getElementById('lightbox-precio').textContent = producto.price;
 
     const btnWhatsapp = document.getElementById('lightbox-whatsapp');
